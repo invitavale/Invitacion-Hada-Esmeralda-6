@@ -123,7 +123,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2026-12-31T10:00:00-04:00').getTime();
+    const targetDate = new Date(document.body.dataset.ivFecha) /* la fecha va en <body data-iv-fecha> */.getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -375,12 +375,6 @@ function copyField(id, btn, label) {
 }
 function copyAccount() { copyField('giftAccount', document.querySelector('.btn-copy-icon'), 'Número de cuenta'); }
 
-function confirmAttendance() {
-    // Confirmación directa por WhatsApp
-    const phone = '18094869344';
-    const msg = 'Confirmo mi asistencia a los XV de Yerianny.';
-    window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
-}
 
 // Sistema de Toast
 function showToast(title, message) {
