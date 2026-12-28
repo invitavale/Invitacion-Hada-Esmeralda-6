@@ -58,16 +58,16 @@ function gl(cv, frag, op) {
 const ent = $('entrada'), ce = $('agua-entrada'), port = $('portada');
 let E = null, toque = 0, viva = true, listas = 0;
 const FE = CAUS + `
-uniform vec2 R,P,C;uniform float T,K,S,H;uniform vec4 F;uniform sampler2D f,q;
+uniform vec2 R,P,C;uniform float T,K,S,H,V;uniform vec4 F;uniform sampler2D f,q;
 vec4 nombre(vec2 p){vec2 u=(p-F.xy)/F.zw;return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0):texture2D(f,u);}
 vec3 esc(vec2 p){vec3 c;vec2 m=vec2(R.x*.5,H);
  if(p.y<H){float y=p.y/H;c=mix(vec3(.03,.22,.17),vec3(.10,.48,.37),smoothstep(0.,.7,y));c=mix(c,vec3(.20,.60,.47),smoothstep(.55,1.,y));
   float g=length((p-vec2(m.x,H*.62))/vec2(H*.62,H*.5));c+=vec3(.12,.17,.13)*exp(-g*g*1.8);}
  else{float d=(p.y-H)/(R.y-H);c=mix(vec3(.17,.56,.44),vec3(.015,.14,.105),pow(d,.6));
   float z=1./(d+.16);c+=vec3(.6,.95,.78)*min(caus(vec2((p.x-m.x)/R.y*z*.55,z*.32),T*.55+20.),1.)*.5*(1.-d);
-  float w=sin((p.y-H)*.16/(.4+d)-T*2.2)*(2.+16.*d);vec4 a=nombre(vec2(p.x+w,H+6.-(p.y-H)*1.55));c=mix(c,a.rgb/max(a.a,.01),a.a*.5*(1.-smoothstep(.0,.75,d)));}
- float e=length((p-m-vec2(0,2))/vec2(1.,.12));float o=sin(e*.085-T*1.6);c+=vec3(1.,.95,.78)*smoothstep(.93,1.,o)*exp(-e*.0085)*.75*step(H-26.,p.y);
- vec4 a=nombre(p);return mix(c,a.rgb/max(a.a,.01),a.a);}
+  float w=sin((p.y-H)*.16/(.4+d)-T*2.2)*(2.+16.*d);vec4 a=nombre(vec2(p.x+w,H+6.-(p.y-H)*1.55));c=mix(c,a.rgb/max(a.a,.01),a.a*.42*(1.-smoothstep(.0,.6,d)));}
+ float e=length((p-m-vec2(0,2))/vec2(1.,.12));float o=sin(e*.085-T*1.6);c+=vec3(1.,.95,.78)*smoothstep(.93,1.,o)*exp(-e*.0085)*.45*step(H-26.,p.y);
+ vec4 a=nombre(p);return mix(c,a.rgb/max(a.a,.01),a.a*V);}
 void main(){vec2 p=vec2(gl_FragCoord.x,R.y*S-gl_FragCoord.y)/S;vec3 c;
  if(K<0.)c=esc(p);else{vec2 v=p-C;float r=length(v),L=length(R)*1.15,Q=L*(1.-pow(1.-min(K/2.3,1.),2.2)),x=r-Q;
   float a=smoothstep(3.1,1.2,K);vec2 o=v/max(r,1.)*(sin(x*.055)*exp(-abs(x)*.012)*26.+sin(x*.03)*exp(min(x,0.)*.0035)*9.*step(x,0.))*a;
@@ -75,16 +75,27 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y*S-gl_FragCoord.y)/S;vec3 c;
   c=x>4.?esc(p+o):mix(texture2D(q,im).rgb,esc(p+o),smoothstep(-22.,4.,x));
   c+=vec3(1.,.97,.85)*(exp(-x*x/260.)*.5+exp(-x*x/5200.)*.22)*a;}
  gl_FragColor=vec4(c,1);}`;
-/* dibuja el nombre como imagen para el agua y devuelve dónde va: [x, y, ancho, alto] */
-function letrero(g, texto, w, s, hor) {
-  const t = document.createElement('canvas'), x = t.getContext('2d'), px = Math.min(w * .27, 118), f = `${px * s}px "Great Vibes"`;
-  x.font = f; const m = x.measureText(texto), aire = 20 * s, l = m.actualBoundingBoxLeft, arr = m.actualBoundingBoxAscent;
-  t.width = l + m.actualBoundingBoxRight + 2 * aire; t.height = arr + m.actualBoundingBoxDescent + 2 * aire;
-  x.font = f; x.fillStyle = '#fffaf0'; x.shadowColor = '#03251ccc'; x.shadowBlur = 12 * s; x.shadowOffsetY = 2 * s;
-  x.fillText(texto, l + aire, arr + aire);
+/* dibuja el nombre en nácar con borde dorado. Va nítido encima del agua (canvas .letrero)
+   y como textura para el reflejo. Devuelve dónde va: [x, y, ancho, alto] */
+function letrero(g, texto, w, hor, padre) {
+  const s = Math.min(Math.max(devicePixelRatio || 1, 2), 3), px = Math.min(w * .275, 124) * s, f = `${px}px "Great Vibes"`;
+  const t = padre.querySelector('.letrero') || padre.appendChild(document.createElement('canvas')), x = t.getContext('2d');
+  t.className = 'letrero'; t.setAttribute('aria-hidden', 'true');
+  x.font = f; const m = x.measureText(texto), aire = 16 * s, l = m.actualBoundingBoxLeft + aire, arr = m.actualBoundingBoxAscent + aire;
+  t.width = l + m.actualBoundingBoxRight + aire; t.height = arr + m.actualBoundingBoxDescent + aire;
+  x.font = f; x.lineJoin = x.lineCap = 'round';
+  const oro = x.createLinearGradient(0, 0, t.width, t.height);
+  [['#fff0c0', 0], ['#c9973f', .3], ['#ffe9ae', .5], ['#b98532', .72], ['#ffeebd', 1]].forEach(([c, p]) => oro.addColorStop(p, c));
+  const nacar = x.createLinearGradient(0, aire, 0, t.height - aire);
+  [['#ffffff', 0], ['#fffdf6', .45], ['#fff1cf', .72], ['#f6d793', 1]].forEach(([c, p]) => nacar.addColorStop(p, c));
+  x.shadowColor = '#022017b3'; x.shadowBlur = px * .05; x.shadowOffsetY = px * .02;
+  x.strokeStyle = oro; x.lineWidth = px * .024; x.strokeText(texto, l, arr);
+  x.shadowColor = 'transparent';
+  x.fillStyle = nacar; x.fillText(texto, l, arr);
   g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, t);
-  const k = Math.min(1, (w - 8) / (t.width / s)), fw = t.width / s * k, fh = t.height / s * k;
-  return [(w - fw) / 2, hor + 26 - fh, fw, fh];
+  const k = Math.min(1, (w - 8) / (t.width / s)), fw = t.width / s * k, fh = t.height / s * k, F = [(w - fw) / 2, hor + 22 - fh, fw, fh];
+  t.style.cssText = `left:${F[0]}px;top:${F[1]}px;width:${fw}px;height:${fh}px`;
+  F.lienzo = t; return F;
 }
 const borde = g => { for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b) };
 const letra = () => document.fonts.load('80px "Great Vibes"', 'Yerianny').catch(() => {});
@@ -94,14 +105,16 @@ function medir() {
   const hor = Math.min(H * .47, document.querySelector('.ent-texto').offsetTop - 96), g = E.g;
   document.querySelector('.ent-cima').style.bottom = H - hor + 12 + 'px';
   g.activeTexture(g.TEXTURE0); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-  E.f = letrero(g, document.querySelector('.ent-nombre').textContent, w, s, hor);
+  E.f = letrero(g, document.querySelector('.ent-nombre').textContent, w, hor, ent);
   E.u('R', w, H); E.u('S', s); E.u('H', hor); E.u('P', port.clientWidth, port.clientHeight);
   const b = document.querySelector('#perla .perla').getBoundingClientRect(); E.u('C', b.left + b.width / 2, b.top + b.height / 2);
 }
 function cuadro(t) {
   if (!viva) return;
   t /= 1000; const k = toque ? performance.now() / 1000 - toque : -1;
-  E.u('T', t); E.u('K', k); E.u('F', E.f[0], E.f[1] + Math.sin(t * 1.1) * 5, E.f[2], E.f[3]); E.pinta();
+  E.u('T', t); E.u('K', k); const baja = Math.sin(t * 1.1) * 4;
+  E.u('F', E.f[0], E.f[1] + baja, E.f[2], E.f[3]); E.u('V', k < 0 ? 0 : 1); E.pinta();
+  E.f.lienzo.style.transform = `translateY(${baja}px)`; if (k >= 0) E.f.lienzo.style.display = 'none'; // ya lo mueve la onda
   if (k > 3) cerrar(); else requestAnimationFrame(cuadro);
 }
 function cerrar() {
@@ -164,12 +177,12 @@ function cierre() {
   function mide() {
     const w = cv.clientWidth, H = cv.clientHeight, s = Math.min(devicePixelRatio || 1, 2) * (w > 900 ? .8 : 1), hor = H * .49;
     cv.width = w * s; cv.height = H * s; g.viewport(0, 0, cv.width, cv.height);
-    F = letrero(g, nombre.textContent, w, s, hor); N.u('R', w, H); N.u('S', s); N.u('H', hor);
+    F = letrero(g, nombre.textContent, w, hor, pie); N.u('R', w, H); N.u('S', s); N.u('H', hor);
   }
   const cuadro = t => {
     if (!ve) return; requestAnimationFrame(cuadro);
     if (t - antes < 31 || document.hidden) return; antes = t; t = t / 1000 % 600;
-    N.u('T', t); N.u('F', F[0], F[1] + Math.sin(t * 1.1) * 3, F[2], F[3]); N.pinta();
+    N.u('T', t); const baja = Math.sin(t * 1.1) * 3; N.u('F', F[0], F[1] + baja, F[2], F[3]); N.pinta(); F.lienzo.style.transform = `translateY(${baja}px)`;
   };
   letra().then(() => {
     mide(); pie.classList.add('gl'); let wa = cv.clientWidth; addEventListener('resize', () => { if (cv.clientWidth !== wa) { wa = cv.clientWidth; mide() } });

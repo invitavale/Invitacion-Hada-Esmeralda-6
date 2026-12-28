@@ -17,6 +17,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webki
 /* ---------- entrada ---------- */
 #entrada{position:fixed;inset:0;z-index:20;background:linear-gradient(#0a4435,#1a7a60 40%,#0a4a39 78%,#04281f)}
 #agua-entrada{position:absolute;inset:0;width:100%;height:100%}
+.letrero{position:absolute;pointer-events:none;will-change:transform}
 .ent-cima{position:absolute;left:0;right:0;bottom:53%;transition:opacity .5s}
 #entrada.gl .ent-nombre{opacity:0}
 .ent-texto{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));transition:opacity .5s}
