@@ -112,13 +112,20 @@ section p{max-width:21.5rem;margin-inline:auto;text-wrap:pretty}
 /* confirmación del panel */
 #iv-confirmar{--iv-acento:#ecd296;--iv-sobre:#0a3f30;--iv-suave:#d5ebdf;--iv-borde:#ecd29699;--iv-fondo:#04281f59;--iv-titulo:Cormorant,serif;margin-top:1.4rem!important}
 #iv-confirmar .iv-btn:not(.iv-alt){background:linear-gradient(#fff8e3,#ecd296 60%,var(--oro2));border-color:transparent;box-shadow:0 8px 22px #0216108c}
+#iv-confirmar p{margin-inline:auto!important}
 #iv-confirmar .iv-err{color:#ffd0c4}
 #iv-confirmar ::placeholder{color:#b9d6c8;opacity:1}
 #iv-confirmar .iv-h{font-weight:600;color:var(--oro)}
 
-footer{padding:34px 12px 70px}
-footer img{width:min(215px,56%);margin:0 auto 8px;filter:drop-shadow(0 0 34px #c6ffe577);animation:flota 7s ease-in-out infinite}
-.firma{font:400 5.4rem/1.15 var(--guion);color:#fff}
+/* cierre: el nombre sobre el agua, como en la entrada (se dibuja en laguna.js) */
+footer{position:relative;height:540px;margin-top:-20px;overflow:hidden;background:linear-gradient(transparent,#1a7a60 48%,#0f5a46 49%,#04281f)}
+footer.gl{background:none}
+#agua-cierre{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+footer p{position:absolute;left:0;right:0}
+.carino{top:56px;font-size:1.6rem}
+.firma{top:150px;font:400 clamp(5rem,25vw,8rem)/1 var(--guion);color:#fffaf0;text-shadow:0 3px 18px #03251c}
+footer.gl .firma{opacity:0}
+#pie-fecha{bottom:44px;font-size:1.4rem;color:#f7e3ad;text-shadow:0 1px 8px #03251c}
 
 dialog{margin:auto;width:min(400px,calc(100% - 32px));padding:34px 22px 26px;border:0;border-radius:34px;color:#17443a;text-align:center;background:radial-gradient(120% 80% at 30% 0,#fff,#fbf1e6 55%,#e6ddcd);box-shadow:0 0 0 2px var(--oro2),0 30px 70px #000a}
 dialog[open]{animation:sale .5s cubic-bezier(.2,.9,.3,1.1)}

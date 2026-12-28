@@ -13,7 +13,7 @@
 <link rel="preload" href="great-vibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="portada.jpg" as="image">
 <link rel="preload" href="hada-teal.webp" as="image">
-<link rel="stylesheet" href="laguna.css?v=2">
+<link rel="stylesheet" href="laguna.css?v=3">
 </head>
 <!-- PARA PERSONALIZAR: la fecha mueve sola la cuenta regresiva, el calendario y el día.
      El enlace de fotos dibuja solo el código QR. -->
@@ -118,13 +118,13 @@
         <div id="iv-confirmar" data-placeholder="Déjame un mensaje (opcional)"></div>
       </section>
 
-      <footer class="sube">
-        <img src="hada-agua.webp" alt="Hada del agua" loading="lazy">
-        <p><em>Con cariño,</em></p>
-        <p class="firma">Yerianny</p>
-        <p id="pie-fecha"></p>
-      </footer>
     </div>
+    <footer id="cierre">
+      <canvas id="agua-cierre" aria-hidden="true"></canvas>
+      <p class="carino"><em>Con cariño,</em></p>
+      <p class="firma">Yerianny</p>
+      <p id="pie-fecha"></p>
+    </footer>
   </div>
 </main>
 
@@ -141,7 +141,7 @@
 </dialog>
 
 <script src="qrcode.js"></script>
-<script src="laguna.js?v=2"></script>
+<script src="laguna.js?v=3"></script>
 <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>

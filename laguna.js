@@ -143,6 +143,41 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y*S-gl_FragCoord.y)/S;float y=p.y+Y;flo
   });
 }
 
+/* cierre: la misma agua de la entrada, con el nombre en lugar del hada */
+function cierre() {
+  const pie = $('cierre'), cv = $('agua-cierre'), nombre = pie.querySelector('.firma');
+  const N = gl(cv, FE.replace('vec3(.42,.78,.65)', 'vec3(.20,.60,.47)').replace('vec3(.36,.36,.27)', 'vec3(.12,.17,.13)'), { alpha: false, antialias: false });
+  if (!N) return cv.remove();
+  const g = N.g; let F, ve = false, antes = 0;
+  g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b);
+  N.u('K', -1);
+  function mide() {
+    const w = cv.clientWidth, H = cv.clientHeight, s = Math.min(devicePixelRatio || 1, 2) * (w > 900 ? .8 : 1), hor = H * .49;
+    cv.width = w * s; cv.height = H * s; g.viewport(0, 0, cv.width, cv.height);
+    const t = document.createElement('canvas'), x = t.getContext('2d'), px = Math.min(w * .27, 118), f = `${px * s}px "Great Vibes"`;
+    x.font = f; const m = x.measureText(nombre.textContent), aire = 20 * s, l = m.actualBoundingBoxLeft, arr = m.actualBoundingBoxAscent;
+    t.width = l + m.actualBoundingBoxRight + 2 * aire; t.height = arr + m.actualBoundingBoxDescent + 2 * aire;
+    x.font = f; x.fillStyle = '#fffaf0'; x.shadowColor = '#03251ccc'; x.shadowBlur = 12 * s; x.shadowOffsetY = 2 * s;
+    x.fillText(nombre.textContent, l + aire, arr + aire);
+    g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, t);
+    let fw = t.width / s, fh = t.height / s; const k = Math.min(1, (w - 8) / fw); fw *= k; fh *= k;
+    F = [(w - fw) / 2, hor + 26 - fh, fw, fh]; N.u('R', w, H); N.u('S', s); N.u('H', hor);
+  }
+  const cuadro = t => {
+    if (!ve) return; requestAnimationFrame(cuadro);
+    if (t - antes < 31 || document.hidden) return; antes = t; t = t / 1000 % 600;
+    N.u('T', t); N.u('F', F[0], F[1] + Math.sin(t * 1.1) * 3, F[2], F[3]); N.pinta();
+  };
+  document.fonts.load('80px "Great Vibes"', nombre.textContent).catch(() => {}).then(() => {
+    mide(); pie.classList.add('gl'); let wa = cv.clientWidth; addEventListener('resize', () => { if (cv.clientWidth !== wa) { wa = cv.clientWidth; mide() } });
+    new IntersectionObserver(l => { const v = l[l.length - 1].isIntersecting; if (v && !ve) { ve = true; requestAnimationFrame(cuadro) } else ve = v }, { rootMargin: '80px' }).observe(cv);
+  });
+}
+if (calma) $('agua-cierre').remove(); else {
+  const o = new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) { o.disconnect(); cierre() } }, { rootMargin: '900px' }); o.observe($('cierre'));
+}
+
 /* ---------- aparición ---------- */
 const ojo = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vista'); ojo.unobserve(e.target) } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.sube').forEach(e => ojo.observe(e));
