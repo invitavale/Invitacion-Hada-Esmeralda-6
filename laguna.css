@@ -17,15 +17,16 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webki
 /* ---------- entrada ---------- */
 #entrada{position:fixed;inset:0;z-index:20;background:linear-gradient(#0a4435,#1a7a60 40%,#0a4a39 78%,#04281f)}
 #agua-entrada{position:absolute;inset:0;width:100%;height:100%}
-.sin-gl:not([hidden]){position:absolute;top:8%;left:50%;height:46%;transform:translateX(-50%)}
+.ent-cima{position:absolute;left:0;right:0;bottom:53%;transition:opacity .5s}
+#entrada.gl .ent-nombre{opacity:0}
 .ent-texto{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));transition:opacity .5s}
-.ent-nombre{font:400 clamp(4.4rem,21vw,6.4rem)/1 var(--guion);color:#fffaf0;text-shadow:0 3px 18px #03251c,0 0 3px #03251c}
-.ent-xv{font-size:1.6rem;font-style:italic;color:#f7e3ad;text-shadow:0 1px 8px #03251c}
+.ent-nombre{font:400 clamp(5rem,26vw,7.4rem)/1 var(--guion);color:#fffaf0;text-shadow:0 3px 18px #03251c,0 0 3px #03251c}
+.ent-xv{font-size:1.7rem;font-style:italic;color:#fff3d0;margin-bottom:16px;text-shadow:0 1px 8px #03251c}
 #perla{display:block;margin:14px auto 0;padding:18px 24px 4px;font-size:1.3rem}
 #perla .perla{width:62px;height:62px;margin:0 auto 20px;animation:late 2.4s ease-in-out infinite}
 @keyframes late{0%,100%{box-shadow:0 0 0 7px #fff3,0 0 0 14px #ffffff1c,0 0 34px #fffbe0}50%{box-shadow:0 0 0 11px #fff3,0 0 0 23px #ffffff14,0 0 56px #fffbe0;transform:scale(1.05)}}
 #sin-musica{font-size:1.05rem;padding:.55rem 1rem;min-height:44px;color:#d9efe2;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.tocada .ent-texto{opacity:0;pointer-events:none}
+.tocada .ent-texto,.tocada .ent-cima{opacity:0;pointer-events:none}
 #entrada.ida{opacity:0;transition:opacity .6s;pointer-events:none}
 
 #musica{position:fixed;z-index:10;top:14px;right:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--tinta);background:linear-gradient(#fff3cf,var(--oro2));box-shadow:0 5px 14px #02161080}
@@ -142,5 +143,5 @@ dd button{min-height:44px;padding:.3rem 1rem;border-radius:30px;border:1.5px sol
 .js .sube.vista>*{opacity:1;transform:none}
 .js .sube>:nth-child(2){transition-delay:.14s}.js .sube>:nth-child(3){transition-delay:.26s}.js .sube>:nth-child(n+4){transition-delay:.38s}
 @media (min-width:700px){#portada .foto{object-position:50% 8%}.port-texto{bottom:130px}}
-@media (max-height:700px){.ent-nombre{font-size:4.2rem}#perla{padding-top:12px;margin-top:4px}#perla .perla{width:50px;height:50px;margin-bottom:14px}}
+@media (max-height:700px){#perla{padding-top:12px;margin-top:4px}#perla .perla{width:50px;height:50px;margin-bottom:14px}}
 @media (prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}.js .cal .hoy .perla{opacity:1}.js .cal .hoy{color:var(--tinta)}}

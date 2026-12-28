@@ -12,8 +12,7 @@
 <meta property="og:image" content="https://invitavale.com/Invitacion-Hada-Esmeralda-6/portada.jpg">
 <link rel="preload" href="great-vibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="portada.jpg" as="image">
-<link rel="preload" href="hada-teal.webp" as="image">
-<link rel="stylesheet" href="laguna.css?v=3">
+<link rel="stylesheet" href="laguna.css?v=5">
 </head>
 <!-- PARA PERSONALIZAR: la fecha mueve sola la cuenta regresiva, el calendario y el día.
      El enlace de fotos dibuja solo el código QR. -->
@@ -24,10 +23,11 @@
 <!-- Entrada: el agua se dibuja en laguna.js -->
 <div id="entrada">
   <canvas id="agua-entrada" aria-hidden="true"></canvas>
-  <img class="sin-gl" src="hada-teal.webp" alt="" hidden>
-  <div class="ent-texto">
-    <p class="ent-nombre">Yerianny</p>
+  <div class="ent-cima">
     <p class="ent-xv">Mis XV años</p>
+    <p class="ent-nombre">Yerianny</p>
+  </div>
+  <div class="ent-texto">
     <button id="perla" type="button"><span class="perla"></span>Toca la perla</button>
     <button id="sin-musica" type="button">Entrar sin música</button>
   </div>
@@ -141,7 +141,7 @@
 </dialog>
 
 <script src="qrcode.js"></script>
-<script src="laguna.js?v=3"></script>
+<script src="laguna.js?v=5"></script>
 <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>
